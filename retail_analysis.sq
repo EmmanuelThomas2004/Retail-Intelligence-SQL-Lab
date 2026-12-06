@@ -1,0 +1,13 @@
+CREATE DATABASE Retail_Intelligence_Lab;
+USE Retail_Intelligence_Lab;
+CREATE TABLE customers (customer_id INT PRIMARY KEY, customer_name VARCHAR(100), city VARCHAR(50), age INT, segment VARCHAR(30));
+CREATE TABLE products (product_id INT PRIMARY KEY, product_name VARCHAR(100), category VARCHAR(50), price DECIMAL(10,2));
+CREATE TABLE orders (order_id INT PRIMARY KEY, customer_id INT, product_id INT, quantity INT, order_date DATE, status VARCHAR(30), FOREIGN KEY(customer_id) REFERENCES customers(customer_id), FOREIGN KEY(product_id) REFERENCES products(product_id));
+INSERT INTO customers VALUES (1,'Arun','Kochi',25,'Regular'),(2,'Meera','Bangalore',32,'Premium'),(3,'Rahul','Chennai',28,'Regular'),(4,'Anjali','Mumbai',40,'Premium'),(5,'Vishnu','Hyderabad',22,'New');
+INSERT INTO products VALUES (101,'Laptop','Electronics',65000),(102,'Smartphone','Electronics',25000),(103,'Office Chair','Furniture',8500),(104,'Desk','Furniture',12000),(105,'Headphones','Accessories',3000);
+INSERT INTO orders VALUES (1001,1,101,1,'2026-01-05','Delivered'),(1002,2,102,2,'2026-01-08','Delivered'),(1003,3,103,1,'2026-01-12','Pending'),(1004,4,104,2,'2026-02-02','Delivered'),(1005,5,105,3,'2026-02-10','Cancelled'),(1006,1,102,1,'2026-02-15','Delivered'),(1007,2,105,2,'2026-03-01','Delivered'),(1008,3,101,1,'2026-03-05','Pending'),(1009,4,103,2,'2026-03-10','Delivered'),(1010,5,104,1,'2026-03-15','Delivered');
+SELECT * FROM customers;
+SELECT * FROM products;
+SELECT * FROM orders;
+SELECT c.city, COUNT(o.order_id) AS total_orders FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.city;
+SELECT p.category, SUM(o.quantity * p.price) AS total_revenue FROM orders o JOIN products p ON o.product_id = p.product_id WHERE o.status = 'Delivered' GROUP BY p.category ORDER BY total_revenue DESC;
